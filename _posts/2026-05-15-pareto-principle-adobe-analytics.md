@@ -11,7 +11,6 @@ emoji: "📊"
 I like the idea of the Pareto Principle and its simplicity. 
 
 
-
 ![pareto definition](/assets/images/paretofixed.png)
 
 
@@ -28,7 +27,7 @@ I wanted to actually identify which products were driving most of the revenue an
 This ended up being a small reminder that analysis sometimes takes a brief detour outside Adobe Analytics before finding its way back.
 
 
-![pareto bar](/ParetoBar.png)
+![pareto bar](/assets/images/ParetoBar.png)
 
 ---
 

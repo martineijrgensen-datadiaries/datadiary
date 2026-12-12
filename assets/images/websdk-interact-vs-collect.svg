@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" role="img" font-family="'Inter', sans-serif">
+  <title>Web SDK: interact vs collect</title>
+  <desc>Web SDK sends an event. If the page may unload and an ECID already exists, it sends a collect call with sendBeacon; Edge returns 202 but the browser shows nothing. Otherwise it sends an interact call with fetch and gets Target content, ECID and location hint back.</desc>
+  <defs>
+    <filter id="ic-shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="4" dy="4" stdDeviation="0" flood-color="#C4BEAA" flood-opacity="1"/>
+    </filter>
+    <marker id="ic-arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1C1A2A"/>
+    </marker>
+    <marker id="ic-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/>
+    </marker>
+    <marker id="ic-arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9573F"/>
+    </marker>
+  </defs>
+
+  <rect x="240" y="40" width="200" height="44" rx="10" fill="#FFFBEA" stroke="#1C1A2A" stroke-width="2" filter="url(#ic-shadow)"/>
+  <text x="340" y="62" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1C1A2A">Web SDK sends an event</text>
+
+  <line x1="340" y1="86" x2="340" y2="120" stroke="#1C1A2A" stroke-width="1.5" marker-end="url(#ic-arrow-ink)"/>
+
+  <rect x="180" y="124" width="320" height="44" rx="10" fill="#FFFBEA" stroke="#1C1A2A" stroke-width="2" filter="url(#ic-shadow)"/>
+  <text x="340" y="146" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" fill="#1C1A2A">Page may unload and ECID exists?</text>
+
+  <path d="M260 170 V192 H185 V210" fill="none" stroke="#1C1A2A" stroke-width="1.5" marker-end="url(#ic-arrow-ink)"/>
+  <path d="M420 170 V192 H495 V210" fill="none" stroke="#1C1A2A" stroke-width="1.5" marker-end="url(#ic-arrow-ink)"/>
+  <text x="222" y="181" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5E5B6E">No</text>
+  <text x="458" y="181" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#5E5B6E">Yes</text>
+
+  <rect x="40" y="214" width="290" height="190" rx="14" fill="#E1F5EE" stroke="#1C1A2A" stroke-width="2" filter="url(#ic-shadow)"/>
+  <text x="185" y="238" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#085041" font-family="'JetBrains Mono', monospace">interact</text>
+  <text x="185" y="257" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#0F6E56">fetch, waits for an answer</text>
+  <rect x="60" y="276" width="90" height="40" rx="8" fill="#FFFFFF" stroke="#1C1A2A" stroke-width="1.5"/>
+  <text x="105" y="296" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#1C1A2A">Browser</text>
+  <rect x="220" y="276" width="90" height="40" rx="8" fill="#FFFFFF" stroke="#1C1A2A" stroke-width="1.5"/>
+  <text x="265" y="296" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#1C1A2A">Edge</text>
+  <line x1="152" y1="287" x2="216" y2="287" stroke="#0F6E56" stroke-width="2" marker-end="url(#ic-arrow-teal)"/>
+  <line x1="218" y1="305" x2="154" y2="305" stroke="#0F6E56" stroke-width="2" marker-end="url(#ic-arrow-teal)"/>
+  <text x="185" y="344" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#085041">Back: Target content,</text>
+  <text x="185" y="362" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#085041">ECID, location hint</text>
+  <text x="185" y="384" text-anchor="middle" dominant-baseline="central" font-size="12" font-style="italic" fill="#0F6E56">e.g. page views, in-page clicks</text>
+
+  <rect x="350" y="214" width="290" height="190" rx="14" fill="#FDECEA" stroke="#1C1A2A" stroke-width="2" filter="url(#ic-shadow)"/>
+  <text x="495" y="238" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#712B13" font-family="'JetBrains Mono', monospace">collect</text>
+  <text x="495" y="257" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#993C1D">sendBeacon, fire and forget</text>
+  <rect x="370" y="276" width="90" height="40" rx="8" fill="#FFFFFF" stroke="#1C1A2A" stroke-width="1.5"/>
+  <text x="415" y="296" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#1C1A2A">Browser</text>
+  <rect x="530" y="276" width="90" height="40" rx="8" fill="#FFFFFF" stroke="#1C1A2A" stroke-width="1.5"/>
+  <text x="575" y="296" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#1C1A2A">Edge</text>
+  <line x1="462" y1="287" x2="526" y2="287" stroke="#D9573F" stroke-width="2" marker-end="url(#ic-arrow-coral)"/>
+  <line x1="528" y1="305" x2="464" y2="305" stroke="#D9573F" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.45" marker-end="url(#ic-arrow-coral)"/>
+  <text x="495" y="344" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#712B13">Edge returns 202, browser</text>
+  <text x="495" y="362" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#712B13">shows nothing. No content, no ECID</text>
+  <text x="495" y="384" text-anchor="middle" dominant-baseline="central" font-size="12" font-style="italic" fill="#993C1D">e.g. a link click leaving the page</text>
+</svg>

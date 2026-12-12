@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 580" width="1040" height="580" role="img" font-family="'Inter', sans-serif">
+  <desc>One order table feeds two reports. The direct report reads the table as it is now, with no steps. The CJA route goes through an export job, a staging file and an AEP dataset, each on a fixed schedule, so CJA sees a copy from the last batch. Nobody compares row counts end to end. A checklist lists what can go wrong on the way.</desc>
+  <defs>
+    <filter id="sj-shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="4" dy="4" stdDeviation="0" flood-color="#C4BEAA" flood-opacity="1"/>
+    </filter>
+    <marker id="sj-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1C1A2A"/>
+    </marker>
+    <marker id="sj-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0F6E56"/>
+    </marker>
+  </defs>
+
+  <rect x="40" y="172" width="130" height="64" rx="10" fill="#FFFBEA" stroke="#1C1A2A" stroke-width="2" filter="url(#sj-shadow)"/>
+  <text x="105" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1A2A">Order table</text>
+  <text x="105" y="218" text-anchor="middle" font-size="12" fill="#5E5B6E">one source</text>
+
+  <path d="M105 170 V120 H820" fill="none" stroke="#0F6E56" stroke-width="2" marker-end="url(#sj-arrow-teal)"/>
+  <text x="480" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="#0F6E56" font-family="'JetBrains Mono', monospace">0 steps · no delay</text>
+
+  <rect x="824" y="90" width="172" height="60" rx="10" fill="#E1F5EE" stroke="#1C1A2A" stroke-width="2" filter="url(#sj-shadow)"/>
+  <text x="910" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#085041">Direct report</text>
+  <text x="910" y="133" text-anchor="middle" font-size="12" fill="#0F6E56">the table as it is now</text>
+
+  <text x="910" y="224" text-anchor="middle" font-size="26" font-weight="700" fill="#D9573F">≠</text>
+
+  <text x="200" y="262" font-size="11" font-weight="600" letter-spacing="1.2" fill="#8A7A2A" font-family="'JetBrains Mono', monospace">BATCH · EACH STEP AT A FIXED TIME</text>
+
+  <path d="M105 238 V310 H196" fill="none" stroke="#1C1A2A" stroke-width="1.5" marker-end="url(#sj-arrow)"/>
+
+  <rect x="200" y="280" width="172" height="60" rx="10" fill="#FFFBEA" stroke="#1C1A2A" stroke-width="2" filter="url(#sj-shadow)"/>
+  <text x="286" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1A2A">Export job</text>
+  <text x="286" y="323" text-anchor="middle" font-size="12" fill="#5E5B6E">runs at night</text>
+
+  <rect x="408" y="280" width="172" height="60" rx="10" fill="#FFFBEA" stroke="#1C1A2A" stroke-width="2" filter="url(#sj-shadow)"/>
+  <text x="494" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1A2A">Staging file</text>
+  <text x="494" y="323" text-anchor="middle" font-size="12" fill="#5E5B6E">cloud storage</text>
+
+  <rect x="616" y="280" width="172" height="60" rx="10" fill="#FFFBEA" stroke="#1C1A2A" stroke-width="2" filter="url(#sj-shadow)"/>
+  <text x="702" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#1C1A2A">AEP dataset</text>
+  <text x="702" y="323" text-anchor="middle" font-size="12" fill="#5E5B6E">batch ingest</text>
+
+  <rect x="824" y="280" width="172" height="60" rx="10" fill="#E1F5EE" stroke="#1C1A2A" stroke-width="2" filter="url(#sj-shadow)"/>
+  <text x="910" y="304" text-anchor="middle" font-size="14" font-weight="700" fill="#085041">CJA</text>
+  <text x="910" y="323" text-anchor="middle" font-size="12" fill="#0F6E56">a copy from the last batch</text>
+
+  <line x1="374" y1="310" x2="404" y2="310" stroke="#1C1A2A" stroke-width="1.5" marker-end="url(#sj-arrow)"/>
+  <line x1="582" y1="310" x2="612" y2="310" stroke="#1C1A2A" stroke-width="1.5" marker-end="url(#sj-arrow)"/>
+  <line x1="790" y1="310" x2="820" y2="310" stroke="#1C1A2A" stroke-width="1.5" marker-end="url(#sj-arrow)"/>
+
+  <path d="M200 362 V372 H996 V362" fill="none" stroke="#D9573F" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <line x1="40" y1="422" x2="1000" y2="422" stroke="#C4BEAA" stroke-width="1"/>
+  <text x="40" y="452" font-size="11" font-weight="600" letter-spacing="1.5" fill="#993C1D" font-family="'JetBrains Mono', monospace">WHAT CAN GO WRONG ON THE WAY</text>
+
+  <g font-size="13" fill="#1C1A2A">
+    <rect x="40" y="474" width="9" height="9" rx="2" fill="#D9573F"/>
+    <text x="60" y="483">An order that can't be matched to a customer yet is never picked up later</text>
+    <rect x="40" y="504" width="9" height="9" rx="2" fill="#D9573F"/>
+    <text x="60" y="513">A late step means the next one reads old data</text>
+    <rect x="40" y="534" width="9" height="9" rx="2" fill="#D9573F"/>
+    <text x="60" y="543">A file overwritten under the same name hides a missed day</text>
+
+    <rect x="560" y="474" width="9" height="9" rx="2" fill="#D9573F"/>
+    <text x="580" y="483">A partial load looks just like a full one</text>
+    <rect x="560" y="504" width="9" height="9" rx="2" fill="#D9573F"/>
+    <text x="580" y="513">Dedup on the wrong key turns order lines into one row</text>
+    <rect x="560" y="534" width="9" height="9" rx="2" fill="#D9573F"/>
+    <text x="580" y="543">Timestamps shift on the way; UTC days aren't local days</text>
+  </g>
+</svg>

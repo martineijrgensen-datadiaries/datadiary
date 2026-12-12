@@ -1,0 +1,164 @@
+<!--
+  DEMO ONLY. Rendered only when jekyll.environment == "development" (jekyll serve).
+  1. Pushes page data and a page event to window.adobeDataLayer (ACDL format) and loads
+     Adobe's real ACDL library, so adobeDataLayer.getState() works.
+  2. A stand-in for Adobe Tags (window._satellite: getVar, setDebug) with data elements that
+     read the ACDL computed state, and one rule that fires on the "page loaded" event.
+  3. The rule maps the data elements to XDM and POSTs a Web SDK-shaped interact call to
+     edge.adobedc.net. /demo-edge-sw.js (a service worker) answers it locally, so nothing reaches Adobe.
+-->
+{%- if page.url == "/" -%}
+  {%- assign dd_section = "home" -%}{%- assign dd_type = "home" -%}{%- assign dd_name = "datadiary:home" -%}
+{%- elsif page.layout == "post" -%}
+  {%- assign dd_section = "posts" -%}{%- assign dd_type = "article" -%}{%- assign dd_name = "datadiary:post:" | append: page.slug -%}
+{%- else -%}
+  {%- assign dd_slug = page.url | remove_first: "/" | remove: ".html" | split: "/" | first | default: "page" -%}
+  {%- assign dd_section = dd_slug -%}{%- assign dd_type = "content" -%}{%- assign dd_name = "datadiary:" | append: dd_slug -%}
+{%- endif -%}
+<script>
+(function () {
+  var pageData = {
+    pageName: {{ dd_name | jsonify }},
+    siteSection: {{ dd_section | jsonify }},
+    pageType: {{ dd_type | jsonify }},
+    title: document.title,
+    url: location.href,
+    path: location.pathname,
+    referrer: document.referrer,
+    language: document.documentElement.lang || 'en',
+    tags: {{ page.tags | default: page.categories | jsonify }} || [],
+    publishDate: {{ page.date | date: "%Y-%m-%d" | jsonify }}
+  };
+
+  // 1. ACDL: a data object, then an event object (adobe/adobe-client-data-layer wiki pattern).
+  //    Pushes made before the library loads are processed when it loads.
+  window.adobeDataLayer = window.adobeDataLayer || [];
+  window.adobeDataLayer.push({ page: pageData });
+  window.adobeDataLayer.push({ event: 'page loaded', eventInfo: { pageName: pageData.pageName } });
+
+  // 2. Stand-in for Adobe Tags. Real Tags defines _satellite in its embed code; this only mimics
+  //    getVar and setDebug. Data elements work like the ACDL extension's "computed state" type.
+  var DEBUG_KEY = 'datadiary-demo-tags-debug';
+  var dataElements = {
+    'Page Name':    'page.pageName',
+    'Page Type':    'page.pageType',
+    'Site Section': 'page.siteSection',
+    'Page URL':     'page.url',
+    'Page Title':   'page.title',
+    'Referrer':     'page.referrer',
+    'Language':     'page.language',
+    'Tags':         'page.tags'
+  };
+  function debugOn() { return localStorage.getItem(DEBUG_KEY) === 'true'; }
+  var demoLog = [];
+  function log() {
+    if (!debugOn()) return;
+    var parts = [].slice.call(arguments);
+    demoLog.push(parts.map(function (p) { return typeof p === 'string' ? p : JSON.stringify(p); }).join(' '));
+    console.log.apply(console, ['%c[Tags demo]', 'color:#7048e8;font-weight:bold'].concat(parts));
+  }
+  log('Debug is on. Waiting for the ACDL library, then rules run.');
+  setTimeout(function () {
+    if (typeof adobeDataLayer.getState !== 'function') {
+      console.warn('[Tags demo] The ACDL library did not load (blocked or offline?), so getState() and the rule will not work. Check the Network tab for adobe-client-data-layer.min.js.');
+    }
+  }, 5000);
+  window._satellite = {
+    demo: true,
+    getVar: function (name) {
+      var path = dataElements[name];
+      if (!path) { console.warn('[Tags demo] no data element named "' + name + '". Known: ' + Object.keys(dataElements).join(', ')); return undefined; }
+      if (typeof adobeDataLayer.getState !== 'function') { console.warn('[Tags demo] ACDL library not loaded yet'); return undefined; }
+      var value = adobeDataLayer.getState(path);
+      log('Data element "' + name + '" resolved to:', value);
+      return value;
+    },
+    setDebug: function (on) {
+      localStorage.setItem(DEBUG_KEY, on ? 'true' : 'false');
+      console.log('[Tags demo] debug ' + (on ? 'on' : 'off') + '. Stays on across reloads; reload to see the rule fire.');
+    },
+    dataElements: dataElements,
+    demoLog: demoLog
+  };
+
+  // 3. The "rule": event = ACDL "page loaded", action = send a page view.
+  window.adobeDataLayer.push(function (dl) {
+    dl.addEventListener('page loaded', function (event) {
+      log('Rule "Page view - page loaded" fired. Event:', event);
+      sendPageView();
+    });
+  });
+
+  function uuid() { return crypto.randomUUID ? crypto.randomUUID() : String(Date.now()); }
+
+  function buildBody() {
+    var g = window._satellite.getVar, now = new Date();
+    return {
+      events: [{
+        xdm: {
+          _id: uuid(),
+          eventType: 'web.webpagedetails.pageViews',
+          timestamp: now.toISOString(),
+          web: {
+            webPageDetails: {
+              name: g('Page Name'),
+              URL: g('Page URL'),
+              siteSection: g('Site Section'),
+              server: location.hostname,
+              pageViews: { value: 1 }
+            },
+            webReferrer: { URL: g('Referrer') }
+          },
+          device: { screenHeight: screen.height, screenWidth: screen.width,
+                    screenOrientation: screen.width > screen.height ? 'landscape' : 'portrait' },
+          environment: { type: 'browser',
+                         browserDetails: { viewportWidth: innerWidth, viewportHeight: innerHeight } },
+          placeContext: { localTime: now.toISOString(), localTimezoneOffset: now.getTimezoneOffset() },
+          implementationDetails: { name: 'https://ns.adobe.com/experience/alloy', version: 'demo', environment: 'browser' }
+        },
+        data: { pageType: g('Page Type'), tags: g('Tags'), language: g('Language') }
+      }],
+      query: { identity: { fetch: ['ECID'] } },
+      meta: { state: { domain: location.hostname, cookiesEnabled: navigator.cookieEnabled } }
+    };
+  }
+
+  // Same URL shape and fetch options as alloy (injectSendEdgeNetworkRequest.ts, injectSendFetchRequest.ts)
+  function send(body) {
+    var url = 'https://edge.adobedc.net/ee/irl1/v1/interact?configId=00000000-demo-0000-0000-datadiary000&requestId=' + uuid();
+    fetch(url, {
+      method: 'POST',
+      cache: 'no-cache',
+      credentials: 'include',
+      headers: { 'Content-Type': 'text/plain; charset=UTF-8' },
+      referrerPolicy: 'no-referrer-when-downgrade',
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      console.groupCollapsed('%c[demo] Edge interact (mocked)', 'color:#1971c2;font-weight:bold');
+      console.log('request', body);
+      console.log('response', res);
+      console.groupEnd();
+    });
+  }
+
+  // Only send once the service worker controls the page, so the request never leaves the browser.
+  // No service worker (non-localhost address, private window, some browsers): no call.
+  var swReady = !('serviceWorker' in navigator)
+    ? Promise.reject(new Error('no service worker support here'))
+    : navigator.serviceWorker.register('/demo-edge-sw.js').then(function () {
+        if (navigator.serviceWorker.controller) return;
+        return new Promise(function (resolve) {
+          navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true });
+        });
+      });
+  swReady.catch(function () {});
+
+  function sendPageView() {
+    var body = buildBody();
+    swReady.then(function () { send(body); }, function (err) {
+      console.warn('[demo] Edge call not sent:', err.message || err);
+    });
+  }
+})();
+</script>
+<script src="https://unpkg.com/@adobe/adobe-client-data-layer@3.0.1/dist/adobe-client-data-layer.min.js" async></script>

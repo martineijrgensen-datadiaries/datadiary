@@ -7,9 +7,9 @@ read_time: 5
 emoji: "🎯"
 ---
 
-High clicks. Low bounce rate. Must be working.
+You might look at a page-report showing high clicks and low bounce rate. Based on that, everything looks great, right? 
 
-I've sat in many meetings talking about how awesome it is to see the number of clicks go up. And I get it. Those numbers look good. But "looks good" is not really moving us any further than that. 
+I've sat in many meetings talking about how awesome it is to see the number of clicks go up. I get it. Those numbers look good. But "looks good" is not really moving us any further than that. 
 
 ## The problem with counting clicks
 
@@ -24,7 +24,7 @@ My fix is to add a layer.
 Create a segment and define the sequence. The click happens and THEN the user views a product or does some othe rmeaningful action. Then create a calculated metric and add the segment. We want the number of clicks that led to something meaningful. Then you can create a rate based on that. There are some prerequisities: define what "meaningful" looks like for the context: a product view, an add-to-cart, a successful login, a key page navigation. 
 
 <br>
-<img class="datadiaryimage" src="{{ "/QualityClick.png" | relative_url }}" alt="EvenDriven">
+<img class="datadiaryimage" src="{{ "/assets/images/QualityClick.png" | relative_url }}" alt="EvenDriven">
 
 <br>
 
@@ -41,7 +41,7 @@ The clearest way I've found to surface this in CJA is a scatter plot:
 - **Bubble size**: click quality rate
 
 <br>
-<img class="datadiaryimage" src="{{ "/QualityRateScatter.png" | relative_url }}" alt="Scatter">
+<img class="datadiaryimage" src="{{ "/assets/images/QualityRateScatter.png" | relative_url }}" alt="Scatter">
 <br>
 
 This layout lets me spot an interesting navigation click immediately: high clicks and low bounce rate bubble. That's would look healthy by every traditional standard. But the bubble size is very small. Telling me that it is quietly failing ("Accessories").

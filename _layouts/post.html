@@ -38,25 +38,6 @@ layout: default
 
 </div><!-- .post-wrap -->
 
-{% if site.cusdis.app_id != "" %}
-<div class="comments-wrap">
-  <hr class="comments-divider" />
-  <p class="comments-eyebrow">Join the discussion</p>
-  <h2 class="comments-heading">Leave a comment</h2>
-  <div class="comments-box">
-    <div id="cusdis_thread"
-      data-host="https://cusdis.com"
-      data-app-id="{{ site.cusdis.app_id }}"
-      data-page-id="{{ page.url }}"
-      data-page-url="{{ page.url | absolute_url }}"
-      data-page-title="{{ page.title }}"
-      data-theme="light"
-    ></div>
-    <script async defer src="https://cusdis.com/js/cusdis.es.js"></script>
-  </div>
-</div>
-{% endif %}
-
 {% assign other_posts = site.posts | where_exp: "p", "p.url != page.url" %}
 {% if other_posts.size > 0 %}
 <div class="post-wrap">

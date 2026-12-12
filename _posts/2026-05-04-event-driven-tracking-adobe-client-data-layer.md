@@ -40,7 +40,7 @@ window.adobeDataLayer.push({
 So we're not capturing where the user is but what they did and what they chose. The step name, the option selected, the completion state: all explicit, all structured, no URL parsing required. I think you can visualise it this way:
 
 <br>
-<img class="datadiaryimage" src="{{ "/eventdriven.jpeg" | relative_url }}" alt="EvenDriven">
+<img class="datadiaryimage" src="{{ "/assets/images/eventdriven.jpeg" | relative_url }}" alt="EvenDriven">
 
 <br>
 

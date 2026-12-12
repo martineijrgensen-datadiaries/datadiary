@@ -32,7 +32,7 @@ Before we get into the interesting stuff, a quick grounding.. I need that someti
 A CJA Connection is what links Adobe Experience Platform (AEP) to Customer Journey Analytics (CJA). You pick which datasets from AEP you want to analyse, configure a few key settings, and CJA starts pulling that data into a unified view you can query.
 
 <br>
-<img class="datadiaryimage" src="{{ "/Whatisit.png" | relative_url }}" alt="cja">
+<img class="datadiaryimage" src="{{ "/assets/images/Whatisit.png" | relative_url }}" alt="cja">
 <br>
 
 A Connection defines five things:
@@ -52,7 +52,7 @@ And then we can define more specifically the dimensions, metrics and other thing
 Defining what it means to be a person, as a unique individual, a nuanced and complex being. Sounds deep. And it is. 
 
 <br>
-<img class="datadiaryimage" src="{{ "/existential.png" | relative_url }}" alt="person">
+<img class="datadiaryimage" src="{{ "/assets/images/existential.png" | relative_url }}" alt="person">
 <br>
 
 In CJA, the ✨Person ID✨ is the anchor of everything. It is the one thing that tells CJA: these events, these page views, these transactions all belong to the same unique person.
@@ -64,7 +64,7 @@ When you add a dataset to a Connection, you select one field as the Person ID. T
 - An email address, a loyalty ID, or any other stable identifier..
 
 <br>
-<img class="datadiaryimage" src="{{ "/theperson.png" | relative_url }}" alt="person">
+<img class="datadiaryimage" src="{{ "/assets/images/theperson.png" | relative_url }}" alt="person">
 <br>
 
 That seems straightforward… until you realize the choice has direct effects on:
@@ -87,7 +87,7 @@ When a connection has been created, a lot of decisions have been made in the con
 **Using <code>identityMap</code>** is an alternative approach. Rather than a single flat field, identityMap is a structure (typically populated via the Web SDK) that holds multiple identifiers at once. 
 
 <br>
-<img class="datadiaryimage" src="{{ "/Container.png" | relative_url }}"  alt="container">
+<img class="datadiaryimage" src="{{ "/assets/images/Container.png" | relative_url }}"  alt="container">
 <br>
 
 
@@ -96,7 +96,7 @@ I think of it as a container: one event might carry an ECID, a CRM ID after logi
 This is how fun it looks in the UI:
 
 <br>
-<img class="datadiaryimage" src="{{ "/Enablestitching.png" | relative_url }}" alt="stitching">
+<img class="datadiaryimage" src="{{ "/assets/images/Enablestitching.png" | relative_url }}" alt="stitching">
 <br>
 
 

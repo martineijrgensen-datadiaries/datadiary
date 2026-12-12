@@ -29,7 +29,7 @@ The two hypotheses I set up for a checkout-error scenario:
 - Checkout → No Error → Call Centre → Order
 
 <br>
-<img class="datadiaryimage" src="{{ "/journey.jpeg" | relative_url }}" alt="EvenDriven">
+<img class="datadiaryimage" src="{{ "/assets/images/journey.jpeg" | relative_url }}" alt="EvenDriven">
 
 <br>
 
