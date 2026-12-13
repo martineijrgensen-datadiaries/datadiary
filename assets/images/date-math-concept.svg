@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" width="100%" style="display:block;height:auto" aria-hidden="true" focusable="false" font-family="'Inter', sans-serif">
+  <defs>
+    <marker id="dmc-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D9573F"/>
+    </marker>
+  </defs>
+
+  <!-- lane: website (browser icon) -->
+  <rect x="24" y="80" width="28" height="22" rx="4" fill="none" stroke="#1C1A2A" stroke-width="1.8"/>
+  <line x1="24" y1="87" x2="52" y2="87" stroke="#1C1A2A" stroke-width="1.8"/>
+  <circle cx="29" cy="83.5" r="1.2" fill="#1C1A2A"/>
+  <circle cx="33" cy="83.5" r="1.2" fill="#1C1A2A"/>
+  <text x="62" y="96" font-size="15" font-weight="600" fill="#1C1A2A">Website</text>
+  <line x1="160" y1="92" x2="736" y2="92" stroke="#1C1A2A" stroke-opacity="0.15" stroke-width="2"/>
+
+  <!-- lane: phone sales (headset icon) -->
+  <path d="M26,214 a12,12 0 0 1 24,0" fill="none" stroke="#1C1A2A" stroke-width="1.8"/>
+  <rect x="23" y="211" width="6" height="11" rx="2" fill="#1C1A2A"/>
+  <rect x="47" y="211" width="6" height="11" rx="2" fill="#1C1A2A"/>
+  <path d="M50,222 q0,7 -9,7" fill="none" stroke="#1C1A2A" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="62" y="220" font-size="15" font-weight="600" fill="#1C1A2A">Phone sales</text>
+  <line x1="160" y1="216" x2="736" y2="216" stroke="#1C1A2A" stroke-opacity="0.15" stroke-width="2"/>
+
+  <!-- call request: speech bubble -->
+  <text x="250" y="16" font-size="10" font-weight="600" letter-spacing="1.5" fill="#8A8799" text-anchor="middle" font-family="'JetBrains Mono', monospace">CALL REQUEST</text>
+  <rect x="200" y="26" width="100" height="34" rx="17" fill="#D9573F"/>
+  <path d="M243,59 L250,70 L257,59 z" fill="#D9573F"/>
+  <text x="250" y="48" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Call me?</text>
+  <circle cx="250" cy="92" r="7" fill="#D9573F"/>
+
+  <!-- overnight -->
+  <path d="M432,30 a15,15 0 1,0 12,26 a12,12 0 1,1 -12,-26 z" fill="#F2C94C"/>
+  <path d="M462,32 l1.5,4 l4,1.5 l-4,1.5 l-1.5,4 l-1.5,-4 l-4,-1.5 l4,-1.5 z" fill="#F2C94C"/>
+  <circle cx="414" cy="38" r="1.8" fill="#F2C94C"/>
+  <text x="474" y="58" font-size="12" font-style="italic" fill="#8A8799">overnight</text>
+
+  <!-- the gap: curved path with time pill -->
+  <path d="M250,104 C300,190 560,110 606,198" fill="none" stroke="#D9573F" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#dmc-arrow)"/>
+  <rect x="368" y="134" width="124" height="34" rx="17" fill="#1C1A2A"/>
+  <circle cx="388" cy="151" r="8" fill="none" stroke="#F7F3EA" stroke-width="1.6"/>
+  <path d="M388,146 L388,151 L392,153" fill="none" stroke="#F7F3EA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="440" y="157" font-size="16" font-weight="700" fill="#F7F3EA" text-anchor="middle" font-family="'Fraunces', serif">22 hours</text>
+  <text x="430" y="188" font-size="11" font-weight="600" letter-spacing="1.5" fill="#8A8799" text-anchor="middle" font-family="'JetBrains Mono', monospace">DATE MATH</text>
+
+  <!-- order: check badge with confetti -->
+  <circle cx="620" cy="216" r="16" fill="#D9573F"/>
+  <path d="M612,216 L618,222 L629,210" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="644" y="194" width="8" height="4" rx="1" fill="#C8E66B" transform="rotate(-30 648 196)"/>
+  <rect x="648" y="216" width="7" height="4" rx="1" fill="#F2C94C" transform="rotate(25 651 218)"/>
+  <rect x="590" y="196" width="7" height="4" rx="1" fill="#F2C94C" transform="rotate(35 593 198)"/>
+  <circle cx="640" cy="236" r="2.5" fill="#1C1A2A"/>
+  <circle cx="660" cy="203" r="2" fill="#D9573F"/>
+  <circle cx="594" cy="232" r="2" fill="#C8E66B"/>
+  <text x="620" y="256" font-size="14" font-weight="700" fill="#1C1A2A" text-anchor="middle">Order!</text>
+</svg>

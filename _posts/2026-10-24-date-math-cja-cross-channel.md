@@ -13,7 +13,10 @@ That opens up two kinds of questions.
 
 One is about our own processes: how long does it take from someone showing interest online until a sales agent actually gets hold of them? Or how long does it take before we see them in a physical store? Maybe we can dive into how effective we are at the hand-offs between systems.
 
-The other is about what happens in between: if there's a gap of a day or two, should we be communicating with the customer during that time, with a reminder, an email or an ad, or should we leave them to it?
+The other is about what happens in between: if there's a gap of a few hours, a day or even two, should we be communicating with the customer during that time, with a reminder, an email or an ad, or should we let them sleep? 
+
+<img class="datadiaryimage--tall" src="{{ "/assets/images/date-math-concept.svg" | relative_url }}" alt="datemathconcept">
+
 
 This is where I think Date Math gets more interesting when the two events come from different datasets.
 
